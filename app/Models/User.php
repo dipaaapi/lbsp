@@ -14,6 +14,17 @@ use Illuminate\Notifications\Notifiable;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'role',
+        'purok_zone',
+        'contact_number',
+        'resident_type',
+        'landlord_id',
+        'is_verified',
+    ];
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
