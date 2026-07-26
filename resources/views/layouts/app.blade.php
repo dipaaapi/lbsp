@@ -1,36 +1,61 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $title ?? 'Barangay LBSP - Protected Portal' }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <!-- Dynamic Theme Injector -->
+    <style>
+        :root {
+            --lbsp-primary: {{ $themeSettings['primary_color'] ?? '#1E3A8A' }};
+            --lbsp-secondary: {{ $themeSettings['secondary_color'] ?? '#1D4ED8' }};
+            --lbsp-accent: {{ $themeSettings['accent_color'] ?? '#F59E0B' }};
+            --lbsp-hover: {{ $themeSettings['btn_hover_color'] ?? '#1D4ED8' }};
+            --lbsp-focus: {{ $themeSettings['input_focus_color'] ?? '#2563EB' }};
+            --lbsp-body-bg: {{ $themeSettings['body_bg_color'] ?? '#F1F5F9' }};
+            --lbsp-card-bg: {{ $themeSettings['card_bg_color'] ?? '#FFFFFF' }};
+            --lbsp-radius: {{ $themeSettings['border_radius'] ?? '0.375rem' }};
+        }
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        body { background-color: var(--lbsp-body-bg) !important; color: #1E293B; }
+        .dynamic-card-bg { background-color: var(--lbsp-card-bg) !important; }
+        .dynamic-primary-text { color: var(--lbsp-primary) !important; }
+        .dynamic-secondary-text { color: var(--lbsp-secondary) !important; }
 
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+        .dynamic-btn-primary {
+            background-color: var(--lbsp-primary) !important;
+            color: #FFFFFF !important;
+            border-radius: var(--lbsp-radius) !important;
+            transition: all 0.2s ease-in-out;
+        }
+        .dynamic-btn-primary:hover {
+            background-color: var(--lbsp-hover) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
-                    </div>
-                </header>
-            @endisset
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--lbsp-focus) !important;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-300">
 
-            <!-- Page Content -->
-            <main>
-                {{ $slot }}
-            </main>
-        </div>
-    </body>
+    <!-- Authenticated Nav -->
+    <x-authenticated-header />
+
+    <!-- Content Slot -->
+    <main class="flex-grow py-8">
+        {{ $slot }}
+    </main>
+
+    <!-- Authenticated Footer -->
+    <x-authenticated-footer />
+
+</body>
 </html>

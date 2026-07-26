@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
+<nav x-data="{ open: false }" class="dynamic-nav-bg border-b border-gray-200/50">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -17,6 +17,12 @@
                     </x-nav-link>
                 </div>
             </div>
+
+            @if(in_array(auth()->user()->role, ['admin', 'chairman', 'secretary']))
+                <x-nav-link :href="route('admin.design-system.index')" :active="request()->routeIs('admin.design-system.*')">
+                    {{ __('Design System') }}
+                </x-nav-link>
+            @endif
 
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">

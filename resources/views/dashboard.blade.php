@@ -1,17 +1,14 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- DASHBOARD PANEL 1: METRICS STATS SUMMARY -->
+        @include('pages.dashboard.panels.stats')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
-        </div>
+        <!-- DASHBOARD PANEL 2: SERVICES & INQUIRIES STATISTICAL CHART -->
+        @include('pages.dashboard.panels.chart')
+
+        <!-- DASHBOARD PANEL 3: USER AUDIT ACTIVITY LOGS -->
+        @include('pages.dashboard.panels.logs')
+
     </div>
 </x-app-layout>

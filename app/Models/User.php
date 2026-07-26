@@ -18,12 +18,16 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
-        'purok_zone',
         'contact_number',
-        'resident_type',
-        'landlord_id',
-        'is_verified',
+        'purok_zone',
+        'role',
+        'can_manage_users', // <--- Siguraduhing nandito ito
+    ];
+
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password'          => 'hashed',
+        'can_manage_users'  => 'boolean', // <--- Cast bilang boolean
     ];
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
