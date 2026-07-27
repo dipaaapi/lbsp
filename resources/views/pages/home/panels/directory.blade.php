@@ -12,7 +12,7 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        
+
         <!-- Category 1 -->
         <div class="dynamic-card-bg p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
             <div class="flex items-center gap-2 border-b pb-3 border-slate-200">
