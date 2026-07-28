@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
-    
+
     <!-- Success Toast Notification -->
     @if(session('success'))
         <div x-data="{ show: true }" x-show="show" x-init="setTimeout(() => show = false, 4000)" class="fixed top-24 right-6 z-50 bg-emerald-600 text-white font-extrabold text-xs px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3">
@@ -15,7 +15,7 @@
     @include('pages.home.panels.hero')
 
     <!-- PANEL 2: SERVICES DIRECTORY PANEL -->
-    @include('pages.home.panels.directory')
+    @include('pages.home.panels.action')
 
     <!-- PANEL 3: QUICK ACTION MODULES PANEL -->
     @include('pages.home.panels.quick-actions')

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Barangay LBSP - Official Government Portal' }}</title>
-    
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
@@ -22,14 +22,14 @@
             --lbsp-border-width: {{ $themeSettings['border_width'] ?? '1px' }};
         }
 
-        body { 
-            background-color: var(--lbsp-body-bg) !important; 
+        body {
+            background-color: var(--lbsp-body-bg) !important;
             color: #0F172A !important; /* Fixed High-Contrast Charcoal for Readability */
         }
 
         /* Clean Card Backgrounds with Strict Text Contrast */
-        .dynamic-card-bg { 
-            background-color: var(--lbsp-card-bg) !important; 
+        .dynamic-card-bg {
+            background-color: var(--lbsp-card-bg) !important;
             border-width: var(--lbsp-border-width) !important;
             border-color: #E2E8F0 !important;
             color: #0F172A !important;
@@ -71,19 +71,21 @@
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-300">
 
-    <!-- Guest Navigation Header -->
-    <x-guest-header />
+    <div x-data="{ lang: localStorage.getItem('lbsp_lang') || 'en' }" @lang-changed.window="lang = $event.detail">
+        <!-- Guest Navigation Header -->
+        <x-guest-header />
 
-    <!-- Guest Content -->
-    <main class="flex-grow w-full pb-20">
-        @yield('content')
-    </main>
+        <!-- Guest Content -->
+        <main class="flex-grow w-full pb-20">
+            @yield('content')
+        </main>
 
-    <!-- Global Accessibility Modal Component -->
-    <x-accessibility-modal />
+        <!-- Global Accessibility Modal Component -->
+        <x-accessibility-modal />
 
-    <!-- Official Philippine Government Standard Footer & Sitemap -->
-    <x-guest-footer />
+        <!-- Official Philippine Government Standard Footer & Sitemap -->
+        <x-guest-footer />
+    </div>
 
 </body>
 </html>

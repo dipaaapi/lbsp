@@ -1,30 +1,42 @@
 <!-- PANEL 1: HERO PANEL -->
 <div class="dynamic-card-bg p-8 sm:p-12 rounded-3xl shadow-sm border border-slate-200">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
+
         <!-- Left Column: Clean Statement & Main Action -->
         <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 text-blue-900 font-extrabold text-[11px] border border-blue-200">
                 <span class="w-2 h-2 rounded-full bg-blue-600"></span>
-                <span>OPISYAL NA E-GOVERNANCE PORTAL</span>
+                <span x-text="lang === 'en' ? 'OFFICIAL E-GOVERNANCE PORTAL' : 'OPISYAL NA E-GOVERNANCE PORTAL'">
+                    OFFICIAL E-GOVERNANCE PORTAL
+                </span>
             </div>
 
-            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-tight">
-                Mabilis, Transparent, at Serbisyong Tapat para sa Mamamayan
+            <h1 class="text-3xl sm:text-5xl font-black text-slate-900 leading-tight"
+                x-text="lang === 'en'
+                    ? 'Fast, Transparent, and Honest Service for Citizens'
+                    : 'Mabilis, Transparent, at Serbisyong Tapat para sa Mamamayan'">
+                Fast, Transparent, and Honest Service for Citizens
             </h1>
 
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-medium">
-                Maligayang pagdating sa digital portal ng Barangay LBSP. Ang platapormang ito ay naglalayong magbigay ng mabilis na access sa mga pampublikong dokumento, clearance, at mga anunsyo ng barangay.
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-medium"
+               x-text="lang === 'en'
+                   ? 'Welcome to the digital portal of Barangay LBSP. This platform provides fast access to public documents, clearances, and barangay announcements.'
+                   : 'Maligayang pagdating sa digital portal ng Barangay LBSP. Ang platapormang ito ay naglalayong magbigay ng mabilis na access sa mga pampublikong dokumento, clearance, at mga anunsyo ng barangay.'">
+                Welcome to the digital portal of Barangay LBSP. This platform provides fast access to public documents, clearances, and barangay announcements.
             </p>
 
             <div class="pt-2">
                 @guest
                     <a href="{{ route('register') }}" class="px-6 py-3.5 font-extrabold text-xs sm:text-sm dynamic-btn-primary shadow-md cursor-pointer inline-flex items-center gap-2">
-                        <span>📝 Mag-register bilang Resident &rarr;</span>
+                        <span x-text="lang === 'en' ? '📝 Register as Resident →' : '📝 Mag-register bilang Resident →'">
+                            📝 Register as Resident &rarr;
+                        </span>
                     </a>
                 @else
                     <a href="{{ route('dashboard') }}" class="px-6 py-3.5 font-extrabold text-xs sm:text-sm dynamic-btn-primary shadow-md cursor-pointer inline-flex items-center gap-2">
-                        <span>📊 Pumunta sa Resident Dashboard &rarr;</span>
+                        <span x-text="lang === 'en' ? '📊 Go to Resident Dashboard →' : '📊 Pumunta sa Resident Dashboard →'">
+                            📊 Go to Resident Dashboard &rarr;
+                        </span>
                     </a>
                 @endauth
             </div>
@@ -41,8 +53,16 @@
                 </div>
 
                 <div class="space-y-1">
-                    <h3 class="font-extrabold text-xs text-slate-800">Serbisyong Digital sa Inyong Kamay</h3>
-                    <p class="text-[11px] text-slate-500 font-medium">Ligtas, mabilis, at transparent na pampublikong transaksyon.</p>
+                    <h3 class="font-extrabold text-xs text-slate-800"
+                        x-text="lang === 'en' ? 'Digital Services at Your Fingertips' : 'Serbisyong Digital sa Inyong Kamay'">
+                        Digital Services at Your Fingertips
+                    </h3>
+                    <p class="text-[11px] text-slate-500 font-medium"
+                       x-text="lang === 'en'
+                           ? 'Safe, fast, and transparent public transactions.'
+                           : 'Ligtas, mabilis, at transparent na pampublikong transaksyon.'">
+                        Safe, fast, and transparent public transactions.
+                    </p>
                 </div>
             </div>
         </div>

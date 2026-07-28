@@ -1,12 +1,23 @@
-<body class="font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-300">
-    <x-public-header />
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ $title ?? 'Barangay LBSP Official Portal' }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-slate-50 font-sans antialiased text-slate-900">
 
-    <main class="flex-grow w-full py-8 pb-24">
+    <!-- Header Navigation -->
+    <x-guest-header />
+
+    <!-- Main Content Body -->
+    <main class="min-h-screen">
         {{ $slot }}
     </main>
 
-    <!-- Global Accessibility Modal Component -->
-    <x-accessibility-modal />
+    <!-- Footer -->
+    <x-guest-footer />
 
-    <x-public-footer />
 </body>
+</html>

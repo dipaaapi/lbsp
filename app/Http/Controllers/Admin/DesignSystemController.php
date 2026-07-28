@@ -29,7 +29,7 @@ class DesignSystemController extends Controller
             'border_width'          => $activeTheme->border_width ?? '1px',
         ];
 
-        return view('design-system', compact('themes', 'isDefault', 'activeTheme', 'themeSettings'));
+        return view('admin.design-system.index', compact('themes', 'isDefault', 'activeTheme', 'themeSettings'));
     }
 
     public function update(Request $request)

@@ -1,18 +1,19 @@
 @php
     $totalAccountsCount = \App\Models\User::count();
     $canAccessUserMgmt = in_array(auth()->user()->role, ['developer', 'admin']) || auth()->user()->can_manage_users;
+    $canAccessDesignSystem = in_array(auth()->user()->role, ['developer', 'admin', 'chairman', 'secretary']);
 @endphp
 
 <nav x-data="{ open: false, profileDropdown: false }" class="dynamic-card-bg border-b shadow-xs sticky top-0 z-40 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-20 items-center">
-            
-            <!-- Brand Logo (Siyang Main Dashboard Link) -->
+
+            <!-- Brand Logo (Main Dashboard Link with barangay-logo.webp) -->
             <div class="flex items-center gap-3">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-                    <div class="w-10 h-10 dynamic-btn-primary flex items-center justify-center font-extrabold text-xl shadow-xs">
-                        🏛️
-                    </div>
+                    <img src="{{ asset('images/barangay-logo.webp') }}"
+                         alt="Barangay Logo"
+                         class="w-10 h-10 object-contain drop-shadow-xs">
                     <div>
                         <span class="text-lg font-black tracking-tight dynamic-primary-text block leading-tight">
                             LBSP PORTAL
@@ -22,15 +23,6 @@
                         </span>
                     </div>
                 </a>
-            </div>
-
-            <!-- Navigation Bar Center/Right Links (WALANG REDUNDANT DASHBOARD BUTTON) -->
-            <div class="hidden md:flex items-center gap-6 text-xs font-bold">
-                @if(in_array(auth()->user()->role, ['developer', 'admin', 'chairman', 'secretary']))
-                    <a href="{{ route('admin.design-system.index') }}" class="px-3.5 py-1.5 bg-amber-100 text-amber-900 rounded-full text-xs font-bold border border-amber-300 hover:bg-amber-200 transition">
-                        🎨 Theme System Engine
-                    </a>
-                @endif
             </div>
 
             <!-- User Profile Dropdown Menu -->
@@ -45,13 +37,25 @@
                 </button>
 
                 <!-- Dropdown Items -->
-                <div x-show="profileDropdown" 
-                     x-cloak 
-                     x-transition 
+                <div x-show="profileDropdown"
+                     x-cloak
+                     x-transition
                      class="absolute right-0 top-12 w-64 bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl shadow-xl py-2 z-50 text-xs">
-                    
-                    <button @click="$dispatch('open-accessibility'); profileDropdown = false" type="button" class="w-full text-left flex items-center gap-2 px-4 py-2.5 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-slate-800 font-extrabold cursor-pointer">
-                        ♿ Accessibility Options
+
+                    <!-- Theme System Engine (Inside Dropdown) -->
+                    @if($canAccessDesignSystem)
+                        <a href="{{ route('admin.design-system.index') }}" class="flex items-center gap-2 px-4 py-2.5 text-amber-800 dark:text-amber-400 bg-amber-50/60 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/50 font-extrabold">
+                            🎨 Theme System Engine
+                        </a>
+                        <div class="border-t my-1 dark:border-slate-800"></div>
+                    @endif
+
+                    <!-- Accessibility Option Button (Clean Single Event Dispatch) -->
+                    <button @click="window.dispatchEvent(new Event('open-accessibility')); profileDropdown = false"
+                            type="button"
+                            class="w-full text-left flex items-center gap-2 px-4 py-2.5 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-slate-800 font-extrabold cursor-pointer">
+                        <span>♿</span>
+                        <span>Accessibility Options</span>
                     </button>
 
                     <div class="border-t my-1 dark:border-slate-800"></div>
@@ -70,7 +74,7 @@
                             </span>
                         </a>
                     @endif
-                    
+
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="w-full text-left flex items-center gap-2 px-4 py-2.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-slate-800 font-bold cursor-pointer">

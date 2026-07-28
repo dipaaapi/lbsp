@@ -66,7 +66,7 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-300">
+<body x-data="{ lang: localStorage.getItem('lbsp_lang') || 'en' }" @lang-changed.window="lang = $event.detail" class="font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-300">
 
     <!-- 1. Guest Header Component -->
     <x-guest-header />

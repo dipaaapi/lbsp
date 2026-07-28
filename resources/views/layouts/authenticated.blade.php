@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Barangay LBSP - Portal' }}</title>
-    
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
@@ -22,8 +22,8 @@
             --lbsp-radius: {{ $themeSettings['border_radius'] ?? '0.375rem' }};
         }
 
-        body { 
-            background-color: var(--lbsp-body-bg) !important; 
+        body {
+            background-color: var(--lbsp-body-bg) !important;
             color: #1E293B;
         }
 
@@ -49,7 +49,7 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-300">
+<body x-data="{ lang: localStorage.getItem('lbsp_lang') || 'en' }" @lang-changed.window="lang = $event.detail" class="font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-300">
 
     <!-- Authenticated Header Navigation Component -->
     <x-authenticated-header />
