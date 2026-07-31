@@ -51,12 +51,7 @@
                     @endif
 
                     <!-- Accessibility Option Button (Clean Single Event Dispatch) -->
-                    <button @click="window.dispatchEvent(new Event('open-accessibility')); profileDropdown = false"
-                            type="button"
-                            class="w-full text-left flex items-center gap-2 px-4 py-2.5 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-slate-800 font-extrabold cursor-pointer">
-                        <span>♿</span>
-                        <span>Accessibility Options</span>
-                    </button>
+                    <x-accessibility-toolbar />
 
                     <div class="border-t my-1 dark:border-slate-800"></div>
 

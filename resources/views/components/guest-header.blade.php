@@ -13,25 +13,25 @@
                  x-data="{
                     pstTime: '',
                     updateClock() {
-                        const options = { 
-                            timeZone: 'Asia/Manila', 
-                            weekday: 'short', 
-                            year: 'numeric', 
-                            month: 'short', 
-                            day: 'numeric', 
-                            hour: '2-digit', 
-                            minute: '2-digit', 
+                        const options = {
+                            timeZone: 'Asia/Manila',
+                            weekday: 'short',
+                            year: 'numeric',
+                            month: 'short',
+                            day: 'numeric',
+                            hour: '2-digit',
+                            minute: '2-digit',
                             second: '2-digit',
-                            hour12: true 
+                            hour12: true
                         };
                         this.pstTime = new Intl.DateTimeFormat('en-PH', options).format(new Date());
                     }
-                 }" 
+                 }"
                  x-init="updateClock(); setInterval(() => updateClock(), 1000)">
-                
+
                 <!-- Philippine Flag GIF with Rounded Corners -->
-                <img src="{{ asset('images/flag-ph.gif') }}" 
-                     alt="Philippine Flag" 
+                <img src="{{ asset('images/flag-ph.gif') }}"
+                     alt="Philippine Flag"
                      class="h-3.5 w-auto rounded-xs object-cover shadow-xs border border-white/20">
 
                 <span class="text-[10px] font-extrabold tracking-wider uppercase hidden sm:inline text-slate-200">PST:</span>
@@ -45,11 +45,11 @@
     <nav x-data="{ menuDropdown: false, mobileOpen: false }" class="dynamic-card-bg border-b shadow-xs sticky top-0 z-40 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
-                
+
                 <!-- Left Side: Barangay WebP Logo + LBSP & Full System Title -->
                 <a href="{{ route('home') }}" class="flex items-center gap-3">
-                    <img src="{{ asset('images/barangay-logo.webp') }}" 
-                         alt="Barangay Logo" 
+                    <img src="{{ asset('images/barangay-logo.webp') }}"
+                         alt="Barangay Logo"
                          class="w-11 h-11 object-contain drop-shadow-xs">
                     <div>
                         <span class="text-xl font-black tracking-tight text-slate-900 block leading-none">
@@ -63,25 +63,21 @@
 
                 <!-- Right Side: Combined Single Menu Dropdown (Desktop) -->
                 <div class="hidden md:block relative" @click.away="menuDropdown = false">
-                    <button @click="menuDropdown = !menuDropdown" 
-                            type="button" 
+                    <button @click="menuDropdown = !menuDropdown"
+                            type="button"
                             class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl border border-slate-300 font-extrabold text-xs flex items-center gap-2 cursor-pointer transition shadow-xs">
                         <span>☰ Menu Options</span>
                         <span class="text-[10px]">▼</span>
                     </button>
 
                     <!-- Compact Dropdown Items -->
-                    <div x-show="menuDropdown" 
-                         x-cloak 
-                         x-transition 
+                    <div x-show="menuDropdown"
+                         x-cloak
+                         x-transition
                          class="absolute right-0 top-11 w-56 bg-white border border-slate-200 rounded-xl shadow-xl py-2 z-50 text-xs font-extrabold space-y-1">
-                        
+
                         <!-- Accessibility Action -->
-                        <button @click="$dispatch('open-accessibility'); menuDropdown = false" 
-                                type="button" 
-                                class="w-full text-left px-4 py-2.5 text-slate-700 hover:bg-slate-100 flex items-center gap-2 cursor-pointer">
-                            <span>♿ Accessibility</span>
-                        </button>
+                        <x-accessibility-toolbar />
 
                         <div class="border-t border-slate-100"></div>
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Public\HolidayController;
 use App\Http\Controllers\Admin\DesignSystemController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\ProfileController;
@@ -42,6 +43,10 @@ Route::get('/privacy-policy', function () {
 Route::get('/contact-us', function () {
     return view('contact');
 })->name('contact');
+
+Route::get('/holidays', [HolidayController::class, 'index'])->name('holidays.index');
+
+// Dashboard Routes
 
 Route::get('/dashboard', function () {
     return view('dashboard');

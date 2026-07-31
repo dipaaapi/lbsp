@@ -28,7 +28,8 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return redirect()->intended(route('dashboard', absolute: false))
+        ->with('welcome_toast', 'Welcome back, ' . Auth::user()->name . '! You have successfully logged in.');
     }
 
     /**
