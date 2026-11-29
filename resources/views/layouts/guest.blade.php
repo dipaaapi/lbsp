@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Barangay LBSP - Official Government Portal' }}</title>
 
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700|newsreader:400,500,600,400i&display=swap" rel="stylesheet">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <style>
@@ -16,7 +19,7 @@
             --lbsp-secondary: {{ $themeSettings['secondary_color'] ?? '#CE1126' }}; /* Ph Flag Red Accent Fallback */
             --lbsp-hover: {{ $themeSettings['btn_hover_color'] ?? '#002B82' }};
             --lbsp-focus: {{ $themeSettings['input_focus_color'] ?? '#0038A8' }};
-            --lbsp-body-bg: {{ $themeSettings['body_bg_color'] ?? '#F8FAFC' }};
+            --lbsp-body-bg: {{ $themeSettings['body_bg_color'] ?? '#F7F5F0' }};
             --lbsp-card-bg: {{ $themeSettings['card_bg_color'] ?? '#FFFFFF' }};
             --lbsp-radius: {{ $themeSettings['border_radius'] ?? '0.375rem' }};
             --lbsp-border-width: {{ $themeSettings['border_width'] ?? '1px' }};
@@ -24,7 +27,7 @@
 
         body {
             background-color: var(--lbsp-body-bg) !important;
-            color: #0F172A !important; /* Fixed High-Contrast Charcoal for Readability */
+            color: #0E1A33 !important; /* Navy ink, 15:1 on paper */
         }
 
         /* Clean Card Backgrounds with Strict Text Contrast */
@@ -69,14 +72,14 @@
         .gov-link:hover { color: var(--lbsp-primary) !important; text-decoration: underline !important; }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col justify-between transition-colors duration-300">
+<body class="font-sans antialiased min-h-screen bg-paper text-ink">
 
     <div x-data="{ lang: localStorage.getItem('lbsp_lang') || 'en' }" @lang-changed.window="lang = $event.detail">
         <!-- Guest Navigation Header -->
         <x-guest-header />
 
         <!-- Guest Content -->
-        <main class="grow w-full pb-20">
+        <main id="main" class="w-full">
             @yield('content')
         </main>
 

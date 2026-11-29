@@ -1,96 +1,68 @@
-<!-- PANEL 4: CONTACT US & GOOGLE MAP LOCATION PANEL -->
-<div class="dynamic-card-bg p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-xs space-y-6">
-    <div class="border-b pb-4 border-slate-200">
-        <h2 class="text-2xl font-black text-slate-900 flex items-center gap-2">
-            <span>📬</span>
-            <span x-text="lang === 'en' ? 'Contact Us & Barangay Location' : 'Makipag-ugnayan at Lokasyon ng Barangay'">
-                Contact Us & Barangay Location
-            </span>
-        </h2>
-        <p class="text-xs text-slate-500 mt-1 font-medium"
-           x-text="lang === 'en'
-               ? 'Leave us a message or refer to our official barangay hall location below.'
-               : 'Mag-iwan ng mensahe o sumangguni sa aming opisyal na lokasyon sa ibaba.'">
-            Leave us a message or refer to our official barangay hall location below.
-        </p>
-    </div>
+<!-- PANEL 4: CONTACT & LOCATION -->
+<section id="contact" class="scroll-mt-24" aria-labelledby="contact-title">
+    <div class="lb-wrap grid grid-cols-1 gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:gap-16">
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5">
+            <h2 id="contact-title" class="lb-h2" x-text="lang === 'en' ? 'Send the barangay a message' : 'Magpadala ng mensahe sa barangay'">
+                Send the barangay a message
+            </h2>
+            <p class="mt-3 text-ink-2 max-w-[48ch]" x-text="lang === 'en' ? 'Questions, reservations, or reports. Messages go to the Barangay Hall help desk.' : 'Tanong, reserbasyon, o ulat. Mapupunta ito sa help desk ng Barangay Hall.'">
+                Questions, reservations, or reports. Messages go to the Barangay Hall help desk.
+            </p>
 
-        <!-- Interactive Contact Form -->
-        <div class="lg:col-span-6 space-y-4">
-            <form method="POST" action="{{ route('contact.submit') }}" class="space-y-4 text-xs font-bold text-slate-700">
+            <form method="POST" action="{{ route('contact.submit') }}" class="mt-8 space-y-5">
                 @csrf
-
-                <!-- Sender Name -->
                 <div>
-                    <label class="block mb-1" x-text="lang === 'en' ? 'Sender Name' : 'Pangalan'"></label>
-                    <input type="text"
-                           name="sender_name"
-                           required
-                           :placeholder="lang === 'en' ? 'e.g. Juan Dela Cruz' : 'Hal. Juan Dela Cruz'"
-                           class="w-full p-3 border border-slate-300 rounded-xl bg-slate-50 focus:bg-white text-slate-900">
+                    <label for="sender_name" class="lb-label" x-text="lang === 'en' ? 'Your name' : 'Pangalan'">Your name</label>
+                    <input id="sender_name" type="text" name="sender_name" required autocomplete="name"
+                           :placeholder="lang === 'en' ? 'Juan Dela Cruz' : 'Juan Dela Cruz'" class="lb-field">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <!-- Email / Mobile -->
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
-                        <label class="block mb-1" x-text="lang === 'en' ? 'Email / Mobile Number' : 'Email / Mobile Number'"></label>
-                        <input type="text"
-                               name="contact_info"
-                               required
-                               :placeholder="lang === 'en' ? '09123456789 or email@domain.com' : '09123456789 o email@domain.com'"
-                               class="w-full p-3 border border-slate-300 rounded-xl bg-slate-50 focus:bg-white text-slate-900">
+                        <label for="contact_info" class="lb-label" x-text="lang === 'en' ? 'Mobile number or email' : 'Mobile number o email'">Mobile number or email</label>
+                        <input id="contact_info" type="text" name="contact_info" required
+                               placeholder="0912 345 6789" class="lb-field">
                     </div>
-
-                    <!-- Purpose / Subject -->
                     <div>
-                        <label class="block mb-1" x-text="lang === 'en' ? 'Purpose' : 'Layunin'"></label>
-                        <select name="purpose" class="w-full p-3 border border-slate-300 rounded-xl bg-slate-50 focus:bg-white text-slate-900">
-                            <option value="Inquiry" x-text="lang === 'en' ? 'General Inquiry' : 'Pangkalahatang Sangguni (Inquiry)'"></option>
-                            <option value="Clearance" x-text="lang === 'en' ? 'E-Clearance Question' : 'Katanungan sa E-Clearance'"></option>
-                            <option value="Reservation" x-text="lang === 'en' ? 'Court / Hall Rental Inquiry' : 'Pareserba ng Court / Hall'"></option>
-                            <option value="Complaint" x-text="lang === 'en' ? 'Report / Complaint' : 'Ulat / Reklamo'"></option>
+                        <label for="purpose" class="lb-label" x-text="lang === 'en' ? 'Purpose' : 'Layunin'">Purpose</label>
+                        <select id="purpose" name="purpose" class="lb-field">
+                            <option value="Inquiry" x-text="lang === 'en' ? 'General inquiry' : 'Pangkalahatang tanong'">General inquiry</option>
+                            <option value="Clearance" x-text="lang === 'en' ? 'Clearance question' : 'Tanong sa clearance'">Clearance question</option>
+                            <option value="Reservation" x-text="lang === 'en' ? 'Court or hall reservation' : 'Pareserba ng court o hall'">Court or hall reservation</option>
+                            <option value="Complaint" x-text="lang === 'en' ? 'Report or complaint' : 'Ulat o reklamo'">Report or complaint</option>
                         </select>
                     </div>
                 </div>
 
-                <!-- Message Description -->
                 <div>
-                    <label class="block mb-1" x-text="lang === 'en' ? 'Message / Description' : 'Mensahe / Deskripsyon'"></label>
-                    <textarea name="description"
-                              rows="4"
-                              required
-                              :placeholder="lang === 'en' ? 'Write the details of your message here...' : 'Isulat dito ang detalye ng iyong mensahe...'"
-                              class="w-full p-3 border border-slate-300 rounded-xl bg-slate-50 focus:bg-white text-slate-900"></textarea>
+                    <label for="description" class="lb-label" x-text="lang === 'en' ? 'Message' : 'Mensahe'">Message</label>
+                    <textarea id="description" name="description" rows="5" required
+                              :placeholder="lang === 'en' ? 'What do you need help with?' : 'Ano ang maitutulong namin?'"
+                              class="lb-field resize-y"></textarea>
                 </div>
 
-                <!-- Submit Button -->
-                <button type="submit" class="w-full py-3.5 dynamic-btn-primary shadow-md font-extrabold text-xs cursor-pointer flex items-center justify-center gap-2">
-                    <span>✉️</span>
-                    <span x-text="lang === 'en' ? 'Submit Message to Barangay' : 'Isumite ang Mensahe sa Barangay'"></span>
+                <button type="submit" class="lb-btn lb-btn-primary w-full sm:w-auto">
+                    <x-lbsp.icon name="mail" class="size-4" />
+                    <span x-text="lang === 'en' ? 'Send message' : 'Ipadala ang mensahe'">Send message</span>
                 </button>
             </form>
         </div>
 
-        <!-- Embedded Google Map Location -->
-        <div class="lg:col-span-6 space-y-3">
-            <div class="flex items-center justify-between text-xs font-extrabold text-slate-800">
-                <span x-text="lang === 'en' ? '📍 Google Map Location' : '📍 Lokasyon sa Google Map'">📍 Google Map Location</span>
-                <span class="text-blue-700">Barangay Hall Complex, CamSur</span>
+        <div class="lg:col-span-7 flex flex-col">
+            <div class="flex items-center gap-2 text-sm text-ink-2">
+                <x-lbsp.icon name="pin" class="size-4 text-flag-red" />
+                <span>Barangay Hall Complex, Camarines Sur</span>
             </div>
-
-            <div class="w-full h-80 rounded-2xl overflow-hidden border border-slate-300 shadow-inner bg-slate-100">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124119.72124883492!2d123.13624835820312!3d13.621743100000008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a1f1228f219f7f%3A0xb2cd3c948e488102!2sCamarines%20Sur!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph"
-                        width="100%"
-                        height="100%"
-                        style="border:0;"
+            <div class="mt-3 min-h-80 flex-1 overflow-hidden rounded-lg border border-line bg-paper-2">
+                <iframe title="Map showing the Barangay Hall location"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d124119.72124883492!2d123.13624835820312!3d13.621743100000008!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33a1f1228f219f7f%3A0xb2cd3c948e488102!2sCamarines%20Sur!5e0!3m2!1sen!2sph!4v1700000000000!5m2!1sen!2sph"
+                        class="h-full min-h-80 w-full border-0"
                         allowfullscreen=""
                         loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
 
     </div>
-</div>
+</section>

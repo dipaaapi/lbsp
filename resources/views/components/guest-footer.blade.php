@@ -1,62 +1,65 @@
-<footer class="bg-slate-900 text-white pt-12 pb-20 border-t-4 border-blue-700 text-xs font-sans">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+@php
+    $national = [
+        ['href' => 'https://www.gov.ph', 'label' => 'GOV.PH'],
+        ['href' => 'https://www.officialgazette.gov.ph/nationwide-holidays/2026/', 'label' => 'National holidays 2026'],
+        ['href' => 'https://dilg.gov.ph', 'label' => 'DILG'],
+        ['href' => 'https://arta.gov.ph', 'label' => 'Anti-Red Tape Authority'],
+        ['href' => 'https://www.foi.gov.ph', 'label' => 'Freedom of Information'],
+    ];
+    $local = [
+        ['href' => route('governance'), 'label' => 'Governance structure'],
+        ['href' => route('citizens-charter'), 'label' => "Citizen's Charter & FOI"],
+        ['href' => route('holidays.index'), 'label' => 'Holiday schedule'],
+        ['href' => route('contact'), 'label' => 'Contact & help desk'],
+    ];
+@endphp
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<footer class="border-t border-line bg-paper-2 text-ink">
+    <div class="lb-wrap py-14 sm:py-16">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
 
-            <div class="space-y-3">
+            <div class="md:col-span-5">
                 <div class="flex items-center gap-3">
-                    <div class="w-14 h-14 bg-white/10 p-1 rounded-xl flex items-center justify-center border border-white/20">
-                        <img src="{{ asset('images/philippine-republic-logo.webp') }}" alt="Seal of the Philippine Republic" class="w-full h-full object-contain">
-                    </div>
-                    <div>
-                        <h4 class="font-black text-xs text-white tracking-wide uppercase">REPUBLIC OF THE PHILIPPINES</h4>
-                        <p class="text-[10px] text-slate-400 font-bold uppercase">Barangay LBSP • CamSur</p>
-                    </div>
+                    <img src="{{ asset('images/philippine-republic-logo.webp') }}" alt="Seal of the Republic of the Philippines" class="size-12 object-contain">
+                    <img src="{{ asset('images/barangay-logo.webp') }}" alt="Seal of Barangay LBSP" class="size-12 object-contain">
                 </div>
-                <p class="text-[11px] text-slate-300 leading-relaxed pt-1">
-                    The official digital e-governance portal of Barangay LBSP in compliance with Republic Act 7160 and DILG directives.
+                <p class="mt-4 font-display text-xl text-ink">Barangay LBSP</p>
+                <p class="text-sm text-muted">Camarines Sur, Republic of the Philippines</p>
+                <p class="mt-4 max-w-[46ch] text-[0.9375rem] leading-relaxed text-ink-2">
+                    Official portal of Barangay LBSP, run under Republic Act 7160 and DILG guidelines.
                 </p>
             </div>
 
-            <div class="space-y-3">
-                <h4 class="font-black text-xs uppercase tracking-wider text-slate-200 border-b border-slate-800 pb-2">
-                    Republic of the Philippines
-                </h4>
-                <ul class="space-y-2 text-slate-400 font-medium text-[11px]">
-                    <li><a href="https://www.gov.ph" target="_blank" class="hover:text-white transition">▪ Official Gazette (GOV.PH)</a></li>
-                    <li><a href="https://www.officialgazette.gov.ph/nationwide-holidays/2026/" target="_blank" class="hover:text-white transition">▪ GOV.PH National Holidays 2026 ↗</a></li>
-                    <li><a href="https://dilg.gov.ph" target="_blank" class="hover:text-white transition">▪ Dept. of the Interior and Local Gov. (DILG)</a></li>
-                    <li><a href="https://arta.gov.ph" target="_blank" class="hover:text-white transition">▪ Anti-Red Tape Authority (ARTA)</a></li>
-                    <li><a href="https://www.foi.gov.ph" target="_blank" class="hover:text-white transition">▪ Freedom of Information Portal</a></li>
+            <nav class="md:col-span-3" aria-labelledby="footer-national">
+                <h2 id="footer-national" class="text-sm font-semibold text-ink">Republic of the Philippines</h2>
+                <ul class="mt-3 space-y-2 text-[0.9375rem]">
+                    @foreach ($national as $l)
+                        <li>
+                            <a href="{{ $l['href'] }}" target="_blank" rel="noopener" class="lb-link inline-flex items-center gap-1 text-ink-2 hover:text-ink">
+                                {{ $l['label'] }} <x-lbsp.icon name="arrow-up-right" class="size-3.5 opacity-60" />
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
-            </div>
+            </nav>
 
-            <div class="space-y-3">
-                <h4 class="font-black text-xs uppercase tracking-wider text-slate-200 border-b border-slate-800 pb-2">
-                    Governance & Transparency
-                </h4>
-                <ul class="space-y-2 text-slate-400 font-medium text-[11px]">
-                    <li><a href="{{ route('governance') }}" class="hover:text-white transition">▪ Governance Structure (DILG, Barangay, SK)</a></li>
-                    <li><a href="{{ route('citizens-charter') }}" class="hover:text-white transition">▪ Citizen's Charter & FOI Guidelines</a></li>
-                    <li><a href="{{ route('holidays.index') }}" class="hover:text-white transition text-blue-300 font-semibold">▪ Philippine Holidays 2026 Schedule</a></li>
-                    <li><a href="{{ route('contact') }}" class="hover:text-white transition font-bold text-blue-400">▪ Contact Us & Help Desk ↗</a></li>
+            <nav class="md:col-span-4" aria-labelledby="footer-local">
+                <h2 id="footer-local" class="text-sm font-semibold text-ink">Transparency</h2>
+                <ul class="mt-3 space-y-2 text-[0.9375rem]">
+                    @foreach ($local as $l)
+                        <li><a href="{{ $l['href'] }}" class="lb-link text-ink-2 hover:text-ink">{{ $l['label'] }}</a></li>
+                    @endforeach
                 </ul>
-            </div>
-
+                <img src="{{ asset('images/transparency-seal.svg') }}" alt="Transparency Seal" class="mt-6 h-14 w-auto">
+            </nav>
         </div>
 
-        <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4 text-slate-400 text-[11px] font-bold"
-             x-data="{ showScrollTop: false }"
-             @scroll.window="showScrollTop = (window.pageYOffset > 150 || document.documentElement.scrollTop > 150)">
-
-            <p>&copy; 2026 Barangay LBSP. All Rights Reserved. Built under Philippine Government Web Standards.</p>
-
-            <div class="flex items-center gap-4 text-slate-300">
-                <a href="{{ route('terms') }}" target="_blank" class="hover:text-white hover:underline transition">Terms & Conditions ↗</a>
-                <span>•</span>
-                <a href="{{ route('privacy') }}" target="_blank" class="hover:text-white hover:underline transition">Privacy Policy ↗</a>
+        <div class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+            <p>&copy; {{ date('Y') }} Barangay LBSP. All rights reserved.</p>
+            <div class="flex items-center gap-5">
+                <a href="{{ route('terms') }}" class="lb-link text-muted hover:text-ink">Terms and conditions</a>
+                <a href="{{ route('privacy') }}" class="lb-link text-muted hover:text-ink">Privacy policy</a>
             </div>
         </div>
-
     </div>
 </footer>
