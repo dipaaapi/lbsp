@@ -1,0 +1,15 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# LBSP component library
+
+Stories for the Blade components in `resources/views/components`.
+
+Blade only renders on the PHP server, so every story mirrors the component's markup and
+Tailwind/DaisyUI classes in JavaScript. When you change a Blade component, update its
+story too (each story file names its Blade source at the top).
+
+- Stories live in `resources/stories/**/*.stories.js`.
+- Tailwind, DaisyUI and Alpine.js load the same way as the app (`resources/css/app.css`).
+- Run `npm run storybook` and open http://localhost:6006.
