@@ -1,7 +1,7 @@
 <div x-data="govAccessibility()">
     <button @click="openModal()"
             type="button"
-            class="w-full px-4 py-2 m-0 btn btn-ghost btn-sm flex gap-2 text-base-content hover:bg-base-200 focus:outline-none focus:ring-2 focus:ring-primary normal-case font-medium"
+            class="w-full px-4 py-2 m-0 btn btn-ghost btn-sm flex gap-2 text-base-content hover:bg-base-200 focus:outline-hidden focus:ring-2 focus:ring-primary normal-case font-medium"
             title="GOV.PH Accessibility Features"
             aria-label="GOV.PH Accessibility Features">
 

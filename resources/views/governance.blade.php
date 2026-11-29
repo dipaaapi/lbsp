@@ -4,7 +4,7 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
     
     <!-- HEADER BANNER -->
-    <div class="dynamic-card-bg p-8 sm:p-12 rounded-2xl shadow-sm border border-slate-200 text-center space-y-4">
+    <div class="dynamic-card-bg p-8 sm:p-12 rounded-2xl shadow-xs border border-slate-200 text-center space-y-4">
         <span class="text-xs font-black tracking-widest text-blue-800 uppercase block">
             Republika ng Pilipinas • Pambansang Estruktura ng Lokal na Pamamahala
         </span>
@@ -20,9 +20,9 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
         
         <!-- 1. DILG CARD -->
-        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6 flex flex-col justify-between">
+        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6 flex flex-col justify-between">
             <div class="space-y-4 text-center">
-                <div class="w-28 h-28 mx-auto flex items-center justify-center p-2 bg-white rounded-2xl border border-slate-100 shadow-xs">
+                <div class="w-28 h-28 mx-auto flex items-center justify-center p-2 bg-white rounded-2xl border border-slate-100 shadow-2xs">
                     <img src="{{ asset('images/dilg-logo.svg') }}" alt="DILG Official Logo" class="w-full h-full object-contain">
                 </div>
                 <div>
@@ -47,9 +47,9 @@
         </div>
 
         <!-- 2. BARANGAY CARD -->
-        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6 flex flex-col justify-between">
+        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6 flex flex-col justify-between">
             <div class="space-y-4 text-center">
-                <div class="w-28 h-28 mx-auto flex items-center justify-center p-2 bg-white rounded-2xl border border-slate-100 shadow-xs">
+                <div class="w-28 h-28 mx-auto flex items-center justify-center p-2 bg-white rounded-2xl border border-slate-100 shadow-2xs">
                     <img src="{{ asset('images/barangay-logo.webp') }}" alt="Official Barangay Logo" class="w-full h-full object-contain">
                 </div>
                 <div>
@@ -74,9 +74,9 @@
         </div>
 
         <!-- 3. SK CARD -->
-        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6 flex flex-col justify-between">
+        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6 flex flex-col justify-between">
             <div class="space-y-4 text-center">
-                <div class="w-28 h-28 mx-auto flex items-center justify-center p-2 bg-white rounded-2xl border border-slate-100 shadow-xs">
+                <div class="w-28 h-28 mx-auto flex items-center justify-center p-2 bg-white rounded-2xl border border-slate-100 shadow-2xs">
                     <img src="{{ asset('images/sk-logo.svg') }}" alt="Sangguniang Kabataan Logo" class="w-full h-full object-contain">
                 </div>
                 <div>
@@ -103,7 +103,7 @@
     </div>
 
     <!-- DETAILED MANDATES & INSTITUTIONAL LAWS -->
-    <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+    <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
         <div class="border-b pb-4 border-slate-100">
             <h3 class="text-xl font-black text-slate-900">📖 Batayang Batas at Mandato ng Bawat Sangay</h3>
             <p class="text-xs text-slate-500 mt-1">

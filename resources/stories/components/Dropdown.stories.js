@@ -9,8 +9,8 @@ export default {
       <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm font-medium rounded-md text-gray-500 bg-white hover:text-gray-700">Juan Dela Cruz &#9662;</button>
     </div>
     <div x-show="open" x-transition style="display:none" @click="open = false"
-         class="absolute z-50 mt-2 w-48 rounded-md shadow-lg ${align === 'left' ? 'origin-top-left start-0' : 'origin-top-right end-0'}">
-      <div class="rounded-md ring-1 ring-black ring-opacity-5 py-1 bg-white">
+         class="absolute z-50 mt-2 w-48 rounded-md shadow-lg ${align === 'left' ? 'origin-top-left inset-s-0' : 'origin-top-right inset-e-0'}">
+      <div class="rounded-md ring-1 ring-black/5 py-1 bg-white">
         <a href="#" class="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 hover:bg-gray-100">Profile</a>
         <a href="#" class="block w-full px-4 py-2 text-start text-sm leading-5 text-gray-700 hover:bg-gray-100">Log out</a>
       </div>

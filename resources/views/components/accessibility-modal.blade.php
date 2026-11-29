@@ -35,7 +35,7 @@
                     <!-- Active Working Language Toggle Button -->
                     <button type="button"
                             @click="toggleLanguage()"
-                            class="px-4 py-2 text-xs font-black rounded-xl border transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+                            class="px-4 py-2 text-xs font-black rounded-xl border transition shadow-2xs flex items-center gap-1.5 cursor-pointer"
                             :class="lang === 'en' ? 'bg-blue-900 text-white border-blue-900 hover:bg-blue-800' : 'bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700'">
                         <span x-text="lang === 'en' ? '🇺🇸 English' : '🇵🇭 Tagalog'"></span>
                     </button>
@@ -68,7 +68,7 @@
             </div>
 
             <div class="pt-2 border-t border-slate-200 flex justify-end">
-                <button @click="openModal = false" class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs rounded-xl shadow cursor-pointer">
+                <button @click="openModal = false" class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs rounded-xl shadow-sm cursor-pointer">
                     <span x-text="lang === 'en' ? 'Done & Close' : 'Tapos at Isara'">Done & Close</span>
                 </button>
             </div>

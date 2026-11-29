@@ -3,7 +3,7 @@ const label = (text) => `<label for="field" class="block font-medium text-sm tex
 const input = (value, disabled, type) =>
   `<input id="field" type="${type}" value="${value}" ${
     disabled ? 'disabled' : ''
-  } class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm mt-1 block w-full">`;
+  } class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs mt-1 block w-full">`;
 const errors = (msgs) =>
   msgs.length ? `<ul class="text-sm text-red-600 space-y-1 mt-2">${msgs.map((m) => `<li>${m}</li>`).join('')}</ul>` : '';
 
@@ -22,7 +22,7 @@ export const Disabled = { args: { value: 'juan@example.gov.ph', disabled: true }
 
 export const Select = {
   render: () => `<div class="max-w-sm">${label('Barangay')}
-    <select id="field" class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm bg-white text-gray-900 w-full transition duration-150 ease-in-out mt-1">
+    <select id="field" class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs bg-white text-gray-900 w-full transition duration-150 ease-in-out mt-1">
       <option>Poblacion</option><option>San Isidro</option><option>Santa Cruz</option>
     </select></div>`,
 };

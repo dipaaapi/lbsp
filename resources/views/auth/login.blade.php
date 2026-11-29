@@ -13,7 +13,7 @@
     <div class="w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 grid grid-cols-1 md:grid-cols-12 min-h-[580px]">
 
         <!-- LEFT COLUMN: Official Branding & Info -->
-        <div class="md:col-span-5 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div class="md:col-span-5 bg-linear-to-br from-blue-900 via-blue-800 to-indigo-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
             <!-- Decorative Accent Background -->
             <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-blue-600/20 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -104,7 +104,7 @@
                     <!-- Remember Me & Forgot Password -->
                     <div class="flex items-center justify-between text-xs pt-1">
                         <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" name="remember" class="rounded border-slate-300 text-blue-700 focus:ring-blue-600">
+                            <input type="checkbox" name="remember" class="rounded-sm border-slate-300 text-blue-700 focus:ring-blue-600">
                             <span class="font-medium text-slate-600" x-text="lang === 'en' ? 'Remember Me' : 'Tandaan Ako'"></span>
                         </label>
 

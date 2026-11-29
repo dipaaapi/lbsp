@@ -17,18 +17,18 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- Update Profile Information Card -->
-            <div class="p-6 dynamic-card-bg shadow-sm rounded-xl border border-gray-200">
+            <div class="p-6 dynamic-card-bg shadow-xs rounded-xl border border-gray-200">
                 @include('profile.partials.update-profile-information-form')
             </div>
 
             <!-- Update Password Card -->
-            <div class="p-6 dynamic-card-bg shadow-sm rounded-xl border border-gray-200">
+            <div class="p-6 dynamic-card-bg shadow-xs rounded-xl border border-gray-200">
                 @include('profile.partials.update-password-form')
             </div>
         </div>
 
         <!-- Delete Account Section -->
-        <div class="p-6 dynamic-card-bg shadow-sm rounded-xl border border-gray-200">
+        <div class="p-6 dynamic-card-bg shadow-xs rounded-xl border border-gray-200">
             @include('profile.partials.delete-user-form')
         </div>
 

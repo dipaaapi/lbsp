@@ -53,7 +53,7 @@
                         @click="window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })"
                         x-transition
                         type="button"
-                        class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 shadow-xs rounded-lg text-xs font-extrabold flex items-center gap-1.5 cursor-pointer hover:scale-105 transition-all"
+                        class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 shadow-2xs rounded-lg text-xs font-extrabold flex items-center gap-1.5 cursor-pointer hover:scale-105 transition-all"
                         title="Scroll down to page bottom">
                     <span>▼</span>
                     <span class="hidden sm:inline">Scroll Down</span>

@@ -1,5 +1,5 @@
 <!-- PANEL 4: CONTACT US & GOOGLE MAP LOCATION PANEL -->
-<div class="dynamic-card-bg p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+<div class="dynamic-card-bg p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-xs space-y-6">
     <div class="border-b pb-4 border-slate-200">
         <h2 class="text-2xl font-black text-slate-900 flex items-center gap-2">
             <span>📬</span>

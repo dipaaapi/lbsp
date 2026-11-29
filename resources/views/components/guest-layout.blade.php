@@ -72,7 +72,7 @@
     <x-guest-header />
 
     <!-- 2. Main Page Content Slot (Full Width) -->
-    <main class="flex-grow w-full">
+    <main class="grow w-full">
         {{ $slot }}
     </main>
 

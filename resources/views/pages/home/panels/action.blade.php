@@ -22,7 +22,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
         <!-- LEFT COLUMN: Barangay Structure Info Card (3 Paragraphs + Redirect Button) -->
-        <div class="lg:col-span-6 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white p-6 sm:p-8 rounded-3xl shadow-sm flex flex-col justify-between space-y-6">
+        <div class="lg:col-span-6 bg-linear-to-br from-blue-900 via-blue-800 to-indigo-900 text-white p-6 sm:p-8 rounded-3xl shadow-xs flex flex-col justify-between space-y-6">
             <div class="space-y-4">
                 <span class="inline-block bg-blue-700/60 border border-blue-400/30 text-blue-100 text-[11px] font-bold px-3 py-1 rounded-full uppercase tracking-wider"
                       x-text="lang === 'en' ? '🏛️ Governance Overview' : '🏛️ Estruktura ng Pamamahala'">
@@ -69,7 +69,7 @@
         </div>
 
         <!-- RIGHT COLUMN: Infinite Seamless Vertical Loop Carousel -->
-        <div class="lg:col-span-6 bg-slate-50 p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col justify-between"
+        <div class="lg:col-span-6 bg-slate-50 p-6 rounded-3xl border border-slate-200 shadow-2xs flex flex-col justify-between"
              x-data="{
                  offset: 0,
                  isHovered: false,
@@ -131,7 +131,7 @@
 
                     <!-- ================= SET 1 (ORIGINAL) ================= -->
                     <!-- Item 1: Barangay Clearance -->
-                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-blue-400 hover:shadow-md transition-all duration-200 group h-[88px]">
+                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-blue-400 hover:shadow-md transition-all duration-200 group h-[88px]">
                         <div class="flex items-center gap-3.5 h-full">
                             <div class="w-11 h-11 rounded-xl bg-blue-100/70 text-blue-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
                                 📜
@@ -151,7 +151,7 @@
                     </a>
 
                     <!-- Item 2: Certificate of Indigency -->
-                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-emerald-400 hover:shadow-md transition-all duration-200 group h-[88px]">
+                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-md transition-all duration-200 group h-[88px]">
                         <div class="flex items-center gap-3.5 h-full">
                             <div class="w-11 h-11 rounded-xl bg-emerald-100/70 text-emerald-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
                                 🩺
@@ -171,7 +171,7 @@
                     </a>
 
                     <!-- Item 3: Business Permit Clearance -->
-                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-indigo-400 hover:shadow-md transition-all duration-200 group h-[88px]">
+                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-indigo-400 hover:shadow-md transition-all duration-200 group h-[88px]">
                         <div class="flex items-center gap-3.5 h-full">
                             <div class="w-11 h-11 rounded-xl bg-indigo-100/70 text-indigo-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
                                 💼
@@ -191,7 +191,7 @@
                     </a>
 
                     <!-- Item 4: First Time Jobseeker -->
-                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-sky-400 hover:shadow-md transition-all duration-200 group h-[88px]">
+                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-sky-400 hover:shadow-md transition-all duration-200 group h-[88px]">
                         <div class="flex items-center gap-3.5 h-full">
                             <div class="w-11 h-11 rounded-xl bg-sky-100/70 text-sky-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
                                 🎓
@@ -211,7 +211,7 @@
                     </a>
 
                     <!-- Item 5: Facility & Court Reservation -->
-                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-amber-400 hover:shadow-md transition-all duration-200 group h-[88px]">
+                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-amber-400 hover:shadow-md transition-all duration-200 group h-[88px]">
                         <div class="flex items-center gap-3.5 h-full">
                             <div class="w-11 h-11 rounded-xl bg-amber-100/70 text-amber-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
                                 🏀
@@ -231,7 +231,7 @@
                     </a>
 
                     <!-- Item 6: Events & Assembly Calendar -->
-                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-purple-400 hover:shadow-md transition-all duration-200 group h-[88px]">
+                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-purple-400 hover:shadow-md transition-all duration-200 group h-[88px]">
                         <div class="flex items-center gap-3.5 h-full">
                             <div class="w-11 h-11 rounded-xl bg-purple-100/70 text-purple-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
                                 📅
@@ -251,7 +251,7 @@
                     </a>
 
                     <!-- ================= SET 2 (DUPLICATED FOR SEAMLESS INFINITE LOOP) ================= -->
-                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-blue-400 hover:shadow-md transition-all duration-200 group h-[88px]">
+                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-blue-400 hover:shadow-md transition-all duration-200 group h-[88px]">
                         <div class="flex items-center gap-3.5 h-full">
                             <div class="w-11 h-11 rounded-xl bg-blue-100/70 text-blue-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
                                 📜
@@ -270,7 +270,7 @@
                         </div>
                     </a>
 
-                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-emerald-400 hover:shadow-md transition-all duration-200 group h-[88px]">
+                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-emerald-400 hover:shadow-md transition-all duration-200 group h-[88px]">
                         <div class="flex items-center gap-3.5 h-full">
                             <div class="w-11 h-11 rounded-xl bg-emerald-100/70 text-emerald-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
                                 🩺
@@ -289,7 +289,7 @@
                         </div>
                     </a>
 
-                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs hover:border-indigo-400 hover:shadow-md transition-all duration-200 group h-[88px]">
+                    <a href="{{ route('login') }}" class="block p-3.5 bg-white rounded-2xl border border-slate-200 shadow-2xs hover:border-indigo-400 hover:shadow-md transition-all duration-200 group h-[88px]">
                         <div class="flex items-center gap-3.5 h-full">
                             <div class="w-11 h-11 rounded-xl bg-indigo-100/70 text-indigo-700 flex items-center justify-center text-lg shrink-0 group-hover:scale-110 transition-transform">
                                 💼

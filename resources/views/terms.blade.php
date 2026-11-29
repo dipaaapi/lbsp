@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-    <div class="dynamic-card-bg p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+    <div class="dynamic-card-bg p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-xs space-y-4">
         <span class="text-xs font-black tracking-widest text-blue-900 uppercase block">Republic of the Philippines • Official Portal Terms</span>
         <h1 class="text-3xl font-black text-slate-900">📜 Terms and Conditions</h1>
         <p class="text-xs text-slate-500 font-bold">Effective Date: July 2026 | Barangay LBSP Local Governance Code</p>

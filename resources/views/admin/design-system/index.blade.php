@@ -3,7 +3,7 @@
          x-data="{ targetComponent: 'primary_button', isDefault: true, lang: (typeof lang !== 'undefined' ? lang : 'en') }">
 
         <!-- 1. BREADCRUMB NAVIGATION BAR -->
-        <nav class="flex items-center gap-2 text-xs font-extrabold text-slate-500 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+        <nav class="flex items-center gap-2 text-xs font-extrabold text-slate-500 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-2xs">
             <a href="{{ route('dashboard') }}" class="hover:text-blue-700 transition">📊 Dashboard</a>
             <span>/</span>
             <span class="text-slate-400">Admin</span>
@@ -15,7 +15,7 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
 
             <!-- System Theme Control Card with Dynamic Toggle -->
-            <div class="md:col-span-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+            <div class="md:col-span-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-2xs space-y-4">
                 <div class="flex items-center justify-between">
                     <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider">
                         SYSTEM THEME CONTROL
@@ -44,16 +44,16 @@
 
                     <button type="button"
                             @click="isDefault = !isDefault"
-                            class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
+                            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden"
                             :class="isDefault ? 'bg-emerald-600' : 'bg-slate-300'">
-                        <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"
+                        <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out"
                               :class="isDefault ? 'translate-x-5' : 'translate-x-0'"></span>
                     </button>
                 </div>
             </div>
 
             <!-- Preset Library Info -->
-            <div class="md:col-span-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+            <div class="md:col-span-6 bg-white p-6 rounded-3xl border border-slate-200 shadow-2xs flex flex-col justify-between space-y-4">
                 <div class="space-y-1">
                     <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider">THEME PRESETS</span>
                     <h3 class="text-lg font-black text-slate-900">
@@ -77,7 +77,7 @@
         </div>
 
         <!-- 3. MAIN EDITOR FORM -->
-        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xs space-y-6">
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-2xs space-y-6">
             <div class="border-b pb-4 border-slate-200 space-y-1">
                 <h3 class="text-xl font-black text-slate-900 flex items-center gap-2">
                     <span>⚙️</span>
@@ -165,7 +165,7 @@
                             <div>
                                 <label class="block mb-1 text-slate-700">Shadow Elevation</label>
                                 <select name="card_shadow" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs">
-                                    <option value="shadow-xs">Extra Small (Flat)</option>
+                                    <option value="shadow-2xs">Extra Small (Flat)</option>
                                     <option value="shadow-md">Medium Elevation</option>
                                     <option value="shadow-xl">High Floating Shadow</option>
                                 </select>

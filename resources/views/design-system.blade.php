@@ -21,7 +21,7 @@
         @endif
 
         <!-- Page Header -->
-        <div class="dynamic-card-bg p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div class="dynamic-card-bg p-6 rounded-xl shadow-xs border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
                 <h1 class="text-2xl font-black text-slate-900 flex items-center gap-2">
                     🎨 Theme & Design System Engine
@@ -36,11 +36,11 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             
             <!-- Default Toggle Switch Card -->
-            <div class="lg:col-span-5 dynamic-card-bg p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between space-y-4 h-full">
+            <div class="lg:col-span-5 dynamic-card-bg p-6 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between space-y-4 h-full">
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-extrabold uppercase text-slate-400">System Theme Control</span>
-                        <span class="px-2 py-0.5 text-[10px] font-black rounded {{ $isDefault === '1' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
+                        <span class="px-2 py-0.5 text-[10px] font-black rounded-sm {{ $isDefault === '1' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' }}">
                             {{ $isDefault === '1' ? 'DEFAULT' : 'CUSTOM' }}
                         </span>
                     </div>
@@ -63,7 +63,7 @@
             </div>
 
             <!-- Preset Theme Cards -->
-            <div class="lg:col-span-7 dynamic-card-bg p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between space-y-4 h-full">
+            <div class="lg:col-span-7 dynamic-card-bg p-6 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between space-y-4 h-full">
                 <div>
                     <span class="text-[11px] font-extrabold uppercase text-slate-400">Theme Presets Library</span>
                     <h3 class="text-base font-extrabold text-slate-900 mt-1">Preset Library</h3>
@@ -98,7 +98,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
             <div class="lg:col-span-6 space-y-6">
-                <div class="dynamic-card-bg p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
+                <div class="dynamic-card-bg p-6 rounded-2xl shadow-xs border border-slate-200 space-y-5">
                     
                     <div>
                         <h3 class="font-extrabold text-base text-slate-900">⚙️ Select Specific Element to Edit</h3>
@@ -140,11 +140,11 @@
                             <div class="grid grid-cols-2 gap-3 text-xs">
                                 <div>
                                     <label class="block font-bold mb-1 text-slate-700">Primary Color</label>
-                                    <input type="color" x-model="previewPrimary" class="w-full h-9 p-1 border rounded cursor-pointer">
+                                    <input type="color" x-model="previewPrimary" class="w-full h-9 p-1 border rounded-sm cursor-pointer">
                                 </div>
                                 <div>
                                     <label class="block font-bold mb-1 text-slate-700">Primary Hover Color</label>
-                                    <input type="color" x-model="previewHover" class="w-full h-9 p-1 border rounded cursor-pointer">
+                                    <input type="color" x-model="previewHover" class="w-full h-9 p-1 border rounded-sm cursor-pointer">
                                 </div>
                             </div>
                         </div>
@@ -157,11 +157,11 @@
                             <div class="grid grid-cols-2 gap-3 text-xs">
                                 <div>
                                     <label class="block font-bold mb-1 text-slate-700">Secondary Base Color</label>
-                                    <input type="color" x-model="previewSecondary" class="w-full h-9 p-1 border rounded cursor-pointer">
+                                    <input type="color" x-model="previewSecondary" class="w-full h-9 p-1 border rounded-sm cursor-pointer">
                                 </div>
                                 <div>
                                     <label class="block font-bold mb-1 text-slate-700">Secondary Hover Color (Overstate)</label>
-                                    <input type="color" x-model="previewSecondaryHover" class="w-full h-9 p-1 border rounded cursor-pointer">
+                                    <input type="color" x-model="previewSecondaryHover" class="w-full h-9 p-1 border rounded-sm cursor-pointer">
                                 </div>
                             </div>
                         </div>
@@ -173,7 +173,7 @@
                             </div>
                             <div class="text-xs">
                                 <label class="block font-bold mb-1 text-slate-700">Focus Outline Glow Color</label>
-                                <input type="color" x-model="previewFocus" class="w-full h-9 p-1 border rounded cursor-pointer">
+                                <input type="color" x-model="previewFocus" class="w-full h-9 p-1 border rounded-sm cursor-pointer">
                             </div>
                         </div>
 
@@ -181,7 +181,7 @@
                         <div class="grid grid-cols-2 gap-3 text-xs pt-2 border-t">
                             <div>
                                 <label class="block font-bold mb-1 text-slate-700">Border Radius for Element</label>
-                                <select name="border_radius" x-model="previewRadius" class="w-full text-xs p-2 border rounded">
+                                <select name="border_radius" x-model="previewRadius" class="w-full text-xs p-2 border rounded-sm">
                                     <option value="0rem">Square (0px)</option>
                                     <option value="0.375rem">Rounded Small (6px)</option>
                                     <option value="0.75rem">Rounded Medium (12px)</option>
@@ -190,7 +190,7 @@
                             </div>
                             <div>
                                 <label class="block font-bold mb-1 text-slate-700">Border Thickness</label>
-                                <select name="border_width" x-model="previewBorderWidth" class="w-full text-xs p-2 border rounded">
+                                <select name="border_width" x-model="previewBorderWidth" class="w-full text-xs p-2 border rounded-sm">
                                     <option value="0px">No Border (0px)</option>
                                     <option value="1px">Thin (1px)</option>
                                     <option value="2px">Medium (2px)</option>
@@ -208,20 +208,20 @@
 
             <!-- LIVE REAL-TIME PREVIEW PANEL -->
             <div class="lg:col-span-6 space-y-6">
-                <div class="dynamic-card-bg p-6 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+                <div class="dynamic-card-bg p-6 rounded-2xl shadow-xs border border-slate-200 space-y-6">
                     <h3 class="font-extrabold text-sm text-slate-900 border-b pb-2">👁️ Live Component Preview</h3>
 
                     <!-- Buttons Live Test -->
                     <div class="space-y-3">
                         <label class="block text-xs font-bold text-slate-500 uppercase">Interactive Buttons</label>
                         <div class="flex flex-wrap gap-2">
-                            <button :style="{ backgroundColor: previewPrimary, borderRadius: previewRadius }" class="px-4 py-2 text-white text-xs font-bold shadow-xs">Primary Button</button>
+                            <button :style="{ backgroundColor: previewPrimary, borderRadius: previewRadius }" class="px-4 py-2 text-white text-xs font-bold shadow-2xs">Primary Button</button>
 
                             <!-- Secondary Button with Hover State Preview -->
                             <button :style="{ backgroundColor: previewSecondary, borderRadius: previewRadius }" 
                                     @mouseover="$el.style.backgroundColor = previewSecondaryHover"
                                     @mouseleave="$el.style.backgroundColor = previewSecondary"
-                                    class="px-4 py-2 text-white text-xs font-bold shadow-xs transition">
+                                    class="px-4 py-2 text-white text-xs font-bold shadow-2xs transition">
                                 Secondary Button (Hover Me)
                             </button>
 

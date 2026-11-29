@@ -3,7 +3,7 @@
 @section('content')
 <div x-data="{ activeTab: 'description' }" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
 
-    <div class="bg-base-100 rounded-2xl p-6 sm:p-8 shadow-sm border border-base-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-all">
+    <div class="bg-base-100 rounded-2xl p-6 sm:p-8 shadow-xs border border-base-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-all">
         <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
                 <span class="badge badge-primary font-bold text-xs tracking-wider uppercase px-2.5 py-1">GOV.PH Reference</span>
@@ -20,7 +20,7 @@
         <a href="https://www.officialgazette.gov.ph/nationwide-holidays/2026/"
            target="_blank"
            rel="noopener noreferrer"
-           class="btn btn-outline hover:btn-primary btn-sm sm:btn-md gap-2 rounded-xl border-base-300 shadow-sm transition-all self-start md:self-auto">
+           class="btn btn-outline hover:btn-primary btn-sm sm:btn-md gap-2 rounded-xl border-base-300 shadow-xs transition-all self-start md:self-auto">
             <span>Official Gazette</span>
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -31,14 +31,14 @@
     <div class="flex border-b border-base-300 gap-2 sm:gap-6 overflow-x-auto scrollbar-none">
         <button @click="activeTab = 'description'"
                 :class="activeTab === 'description' ? 'border-primary text-primary font-bold' : 'border-transparent text-base-content/60 hover:text-base-content hover:border-base-300' "
-                class="pb-4 px-2 text-sm sm:text-base border-b-2 font-medium transition-all duration-200 whitespace-nowrap flex items-center gap-2 focus:outline-none">
+                class="pb-4 px-2 text-sm sm:text-base border-b-2 font-medium transition-all duration-200 whitespace-nowrap flex items-center gap-2 focus:outline-hidden">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5l5 5v11a2 2 0 01-2 2z"/></svg>
             <span>Overview & Guidelines</span>
         </button>
 
         <button @click="activeTab = 'regular'"
                 :class="activeTab === 'regular' ? 'border-primary text-primary font-bold' : 'border-transparent text-base-content/60 hover:text-base-content hover:border-base-300' "
-                class="pb-4 px-2 text-sm sm:text-base border-b-2 font-medium transition-all duration-200 whitespace-nowrap flex items-center gap-2 focus:outline-none">
+                class="pb-4 px-2 text-sm sm:text-base border-b-2 font-medium transition-all duration-200 whitespace-nowrap flex items-center gap-2 focus:outline-hidden">
             <span class="w-2 h-2 rounded-full bg-primary"></span>
             <span>Regular Holidays</span>
             <span class="badge badge-sm px-2 font-bold" :class="activeTab === 'regular' ? 'badge-primary' : 'badge-ghost'">{{ count($regularHolidays) }}</span>
@@ -46,7 +46,7 @@
 
         <button @click="activeTab = 'special'"
                 :class="activeTab === 'special' ? 'border-primary text-primary font-bold' : 'border-transparent text-base-content/60 hover:text-base-content hover:border-base-300' "
-                class="pb-4 px-2 text-sm sm:text-base border-b-2 font-medium transition-all duration-200 whitespace-nowrap flex items-center gap-2 focus:outline-none">
+                class="pb-4 px-2 text-sm sm:text-base border-b-2 font-medium transition-all duration-200 whitespace-nowrap flex items-center gap-2 focus:outline-hidden">
             <span class="w-2 h-2 rounded-full bg-secondary"></span>
             <span>Special Non-Working Days</span>
             <span class="badge badge-sm px-2 font-bold" :class="activeTab === 'special' ? 'badge-secondary' : 'badge-ghost'">{{ count($specialHolidays) }}</span>
@@ -57,7 +57,7 @@
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 transform translate-y-1"
          x-transition:enter-end="opacity-100 transform translate-y-0"
-         class="bg-base-100 rounded-2xl p-6 sm:p-8 shadow-sm border border-base-300 space-y-6">
+         class="bg-base-100 rounded-2xl p-6 sm:p-8 shadow-xs border border-base-300 space-y-6">
 
         <div>
             <h3 class="text-lg font-bold text-base-content tracking-tight">Legal Framework</h3>
@@ -93,7 +93,7 @@
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 transform translate-y-1"
          x-transition:enter-end="opacity-100 transform translate-y-0"
-         class="bg-base-100 rounded-2xl shadow-sm border border-base-300 overflow-hidden">
+         class="bg-base-100 rounded-2xl shadow-xs border border-base-300 overflow-hidden">
 
         <div class="overflow-x-auto">
             <table class="table w-full">
@@ -129,7 +129,7 @@
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 transform translate-y-1"
          x-transition:enter-end="opacity-100 transform translate-y-0"
-         class="bg-base-100 rounded-2xl shadow-sm border border-base-300 overflow-hidden">
+         class="bg-base-100 rounded-2xl shadow-xs border border-base-300 overflow-hidden">
 
         <div class="overflow-x-auto">
             <table class="table w-full">

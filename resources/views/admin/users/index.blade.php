@@ -15,11 +15,11 @@
         @endif
 
         <!-- Page Header -->
-        <div class="dynamic-card-bg p-6 rounded-xl shadow-sm border border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div class="dynamic-card-bg p-6 rounded-xl shadow-xs border border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
                 <div class="flex items-center gap-3">
                     <h1 class="text-2xl font-black dynamic-primary-text">👥 User Accounts Directory</h1>
-                    <span class="px-3 py-1 bg-blue-600 text-white font-extrabold text-xs rounded-full shadow-xs">
+                    <span class="px-3 py-1 bg-blue-600 text-white font-extrabold text-xs rounded-full shadow-2xs">
                         Total: {{ $totalAccountCount }}
                     </span>
                 </div>
@@ -32,7 +32,7 @@
         </div>
 
         <!-- Accounts Data Table -->
-        <div class="dynamic-card-bg rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="dynamic-card-bg rounded-xl shadow-xs border border-gray-200 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs text-gray-700">
                     <thead class="bg-gray-50 border-b border-gray-200 uppercase font-black text-gray-600 tracking-wider">
@@ -120,7 +120,7 @@
                                                 </form>
                                             @endif
                                         @else
-                                            <span class="text-[10px] font-bold text-gray-400 px-2 py-1 bg-gray-100 rounded border">
+                                            <span class="text-[10px] font-bold text-gray-400 px-2 py-1 bg-gray-100 rounded-sm border">
                                                 🔒 Protected
                                             </span>
                                         @endif
@@ -187,7 +187,7 @@
                                    name="can_manage_users" 
                                    value="1" 
                                    x-model="selectedUser.can_manage_users" 
-                                   class="rounded border-gray-300 text-blue-600">
+                                   class="rounded-sm border-gray-300 text-blue-600">
                             <span class="text-xs font-bold text-gray-800">Delegate Account Management Power</span>
                         </label>
                         <p class="text-[10px] text-gray-500 pl-6">

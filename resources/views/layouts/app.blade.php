@@ -50,7 +50,7 @@
     <x-authenticated-header />
 
     <!-- Content Slot -->
-    <main class="flex-grow py-8">
+    <main class="grow py-8">
         {{ $slot }}
     </main>
 

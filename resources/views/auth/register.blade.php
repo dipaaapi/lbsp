@@ -13,7 +13,7 @@
     <div class="w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200 grid grid-cols-1 md:grid-cols-12 min-h-[620px]">
 
         <!-- LEFT COLUMN: Official Branding & Info -->
-        <div class="md:col-span-5 bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+        <div class="md:col-span-5 bg-linear-to-br from-blue-900 via-blue-800 to-indigo-900 text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
             <!-- Decorative Accent Background -->
             <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-blue-600/20 rounded-full blur-2xl pointer-events-none"></div>
 

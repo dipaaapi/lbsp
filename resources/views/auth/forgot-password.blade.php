@@ -19,7 +19,7 @@
                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
                 </div>
 
-                <button type="submit" class="w-full py-3 font-extrabold text-sm dynamic-btn-primary shadow mt-2">
+                <button type="submit" class="w-full py-3 font-extrabold text-sm dynamic-btn-primary shadow-sm mt-2">
                     Send Password Reset Link
                 </button>
             </form>

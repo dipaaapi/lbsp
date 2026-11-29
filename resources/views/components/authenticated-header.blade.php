@@ -4,7 +4,7 @@
     $canAccessDesignSystem = in_array(auth()->user()->role, ['developer', 'admin', 'chairman', 'secretary']);
 @endphp
 
-<nav x-data="{ open: false, profileDropdown: false }" class="dynamic-card-bg border-b shadow-xs sticky top-0 z-40 transition-colors duration-300">
+<nav x-data="{ open: false, profileDropdown: false }" class="dynamic-card-bg border-b shadow-2xs sticky top-0 z-40 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-20 items-center">
 
@@ -32,7 +32,7 @@
                     <span class="text-[10px] font-extrabold uppercase dynamic-secondary-text">{{ Auth::user()->role }}</span>
                 </div>
 
-                <button @click="profileDropdown = !profileDropdown" type="button" class="w-9 h-9 rounded-full bg-slate-200 border-2 border-gray-300 flex items-center justify-center text-sm font-bold dynamic-primary-text hover:border-blue-500 focus:outline-none cursor-pointer">
+                <button @click="profileDropdown = !profileDropdown" type="button" class="w-9 h-9 rounded-full bg-slate-200 border-2 border-gray-300 flex items-center justify-center text-sm font-bold dynamic-primary-text hover:border-blue-500 focus:outline-hidden cursor-pointer">
                     {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
                 </button>
 
@@ -64,7 +64,7 @@
                             <span class="flex items-center gap-2">
                                 👥 List of Accounts
                             </span>
-                            <span class="px-2 py-0.5 text-[10px] font-black bg-blue-600 text-white rounded-full shadow-xs">
+                            <span class="px-2 py-0.5 text-[10px] font-black bg-blue-600 text-white rounded-full shadow-2xs">
                                 {{ $totalAccountsCount }}
                             </span>
                         </a>

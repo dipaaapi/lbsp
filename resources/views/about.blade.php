@@ -4,7 +4,7 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
     
     <!-- Page Header Banner -->
-    <div class="dynamic-card-bg p-8 rounded-2xl shadow-sm border border-slate-200 text-center space-y-3">
+    <div class="dynamic-card-bg p-8 rounded-2xl shadow-xs border border-slate-200 text-center space-y-3">
         <span class="text-xs font-black tracking-widest text-blue-800 uppercase block">Republika ng Pilipinas • DILG Compliant Portal</span>
         <h1 class="text-3xl sm:text-4xl font-black text-slate-900">🏛️ Tungkol sa Barangay LBSP</h1>
         <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto font-medium">
@@ -16,7 +16,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         
         <!-- VISION CARD -->
-        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
             <div class="flex items-center gap-3 border-b pb-4 border-slate-100">
                 <div class="w-12 h-12 bg-amber-100 text-amber-900 rounded-xl flex items-center justify-center text-2xl font-black">
                     👁️
@@ -32,7 +32,7 @@
         </div>
 
         <!-- MISSION CARD -->
-        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
             <div class="flex items-center gap-3 border-b pb-4 border-slate-100">
                 <div class="w-12 h-12 bg-blue-100 text-blue-900 rounded-xl flex items-center justify-center text-2xl font-black">
                     🎯
@@ -64,7 +64,7 @@
     <div class="space-y-8">
         
         <!-- BARANGAY HISTORY -->
-        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
             <div class="flex items-center gap-3 border-b pb-4 border-slate-100">
                 <span class="text-3xl">📜</span>
                 <div>
@@ -83,7 +83,7 @@
         </div>
 
         <!-- SK HISTORY & YOUTH DEVELOPMENT -->
-        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <div class="dynamic-card-bg p-8 rounded-2xl border border-slate-200 shadow-xs space-y-4">
             <div class="flex items-center gap-3 border-b pb-4 border-slate-100">
                 <span class="text-3xl">🌟</span>
                 <div>

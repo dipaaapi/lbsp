@@ -32,7 +32,7 @@
                 <!-- Philippine Flag GIF with Rounded Corners -->
                 <img src="{{ asset('images/flag-ph.gif') }}"
                      alt="Philippine Flag"
-                     class="h-3.5 w-auto rounded-xs object-cover shadow-xs border border-white/20">
+                     class="h-3.5 w-auto rounded-xs object-cover shadow-2xs border border-white/20">
 
                 <span class="text-[10px] font-extrabold tracking-wider uppercase hidden sm:inline text-slate-200">PST:</span>
                 <span class="text-[11px] font-bold" x-text="pstTime || 'Loading PST...'"></span>
@@ -42,7 +42,7 @@
     </div>
 
     <!-- 2. MAIN NAVIGATION BAR (FLUID CONTAINER) -->
-    <nav x-data="{ menuDropdown: false, mobileOpen: false }" class="dynamic-card-bg border-b shadow-xs sticky top-0 z-40 transition-colors duration-300">
+    <nav x-data="{ menuDropdown: false, mobileOpen: false }" class="dynamic-card-bg border-b shadow-2xs sticky top-0 z-40 transition-colors duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-20 items-center">
 
@@ -65,7 +65,7 @@
                 <div class="hidden md:block relative" @click.away="menuDropdown = false">
                     <button @click="menuDropdown = !menuDropdown"
                             type="button"
-                            class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl border border-slate-300 font-extrabold text-xs flex items-center gap-2 cursor-pointer transition shadow-xs">
+                            class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl border border-slate-300 font-extrabold text-xs flex items-center gap-2 cursor-pointer transition shadow-2xs">
                         <span>☰ Menu Options</span>
                         <span class="text-[10px]">▼</span>
                     </button>
@@ -99,7 +99,7 @@
 
                 <!-- Mobile Hamburger Toggle -->
                 <div class="flex md:hidden items-center gap-2">
-                    <button @click="mobileOpen = !mobileOpen" class="p-2 rounded-md text-slate-700 focus:outline-none">
+                    <button @click="mobileOpen = !mobileOpen" class="p-2 rounded-md text-slate-700 focus:outline-hidden">
                         <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                             <path :class="{'hidden': mobileOpen, 'inline-flex': !mobileOpen }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                             <path :class="{'hidden': !mobileOpen, 'inline-flex': mobileOpen }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />

@@ -76,7 +76,7 @@
         <x-guest-header />
 
         <!-- Guest Content -->
-        <main class="flex-grow w-full pb-20">
+        <main class="grow w-full pb-20">
             @yield('content')
         </main>
 

@@ -1,5 +1,5 @@
 <!-- DASHBOARD PANEL 2: SERVICES & INQUIRIES STATISTICAL CHART -->
-<div class="dynamic-card-bg p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+<div class="dynamic-card-bg p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-6">
     <div class="border-b pb-4 border-slate-100 flex justify-between items-center">
         <div>
             <h3 class="text-lg font-black text-slate-900">📊 Statistics of Services Served & Contact Inquiries</h3>

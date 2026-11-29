@@ -1,11 +1,11 @@
-<nav x-data="{ open: false }" class="dynamic-card-bg border-b shadow-xs sticky top-0 z-40 transition-colors duration-300">
+<nav x-data="{ open: false }" class="dynamic-card-bg border-b shadow-2xs sticky top-0 z-40 transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-20 items-center">
 
             <!-- Logo & Brand Title -->
             <div class="flex items-center gap-3">
                 <a href="{{ route('home') }}" class="flex items-center gap-3">
-                    <div class="w-10 h-10 dynamic-btn-primary flex items-center justify-center font-extrabold text-xl shadow-xs">
+                    <div class="w-10 h-10 dynamic-btn-primary flex items-center justify-center font-extrabold text-xl shadow-2xs">
                         🏛️
                     </div>
                     <div>
@@ -49,7 +49,7 @@
                     <a href="{{ route('login') }}" class="px-4 py-2 text-xs font-bold text-gray-700 hover:text-gray-900 transition">
                         Log In
                     </a>
-                    <a href="{{ route('register') }}" class="px-5 py-2.5 text-xs font-bold dynamic-btn-primary shadow-xs">
+                    <a href="{{ route('register') }}" class="px-5 py-2.5 text-xs font-bold dynamic-btn-primary shadow-2xs">
                         Register
                     </a>
                 @endauth
@@ -57,7 +57,7 @@
 
             <!-- Mobile Hamburger Button -->
             <div class="flex md:hidden items-center">
-                <button @click="open = !open" class="p-2 rounded-md text-gray-600 hover:text-gray-900 focus:outline-none">
+                <button @click="open = !open" class="p-2 rounded-md text-gray-600 hover:text-gray-900 focus:outline-hidden">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': !open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />

@@ -20,7 +20,7 @@
     $activeTheme = $themeStyles[$weatherCondition] ?? $themeStyles['raining'];
 @endphp
 
-<div id="weather-panel" class="relative overflow-hidden rounded-3xl border shadow-xl bg-gradient-to-br {{ $activeTheme['bg'] }} text-white p-6 sm:p-8 space-y-6 transition-all duration-1000">
+<div id="weather-panel" class="relative overflow-hidden rounded-3xl border shadow-xl bg-linear-to-br {{ $activeTheme['bg'] }} text-white p-6 sm:p-8 space-y-6 transition-all duration-1000">
 
     @if(in_array($weatherCondition, ['raining', 'thunderstorm']))
         <div class="rain-container absolute inset-0 pointer-events-none opacity-40 z-0"></div>
@@ -37,7 +37,7 @@
             </div>
         </div>
         <div class="flex items-center gap-2">
-            <span class="badge {{ $activeTheme['badge'] }} font-bold text-xs px-3 py-2 rounded-lg gap-1.5 shadow-sm">
+            <span class="badge {{ $activeTheme['badge'] }} font-bold text-xs px-3 py-2 rounded-lg gap-1.5 shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
                 <span>{{ $activeTheme['statusText'] }}</span>
             </span>

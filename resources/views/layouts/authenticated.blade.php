@@ -55,7 +55,7 @@
     <x-authenticated-header />
 
     <!-- Protected Main Content -->
-    <main class="flex-grow w-full py-8 pb-24">
+    <main class="grow w-full py-8 pb-24">
         {{ $slot }}
     </main>
 

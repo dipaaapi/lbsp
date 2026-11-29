@@ -29,7 +29,7 @@
                 </button>
             </form>
 
-            <button @click="keepSessionAlive()" class="px-4 py-2 text-xs font-bold dynamic-btn-primary shadow">
+            <button @click="keepSessionAlive()" class="px-4 py-2 text-xs font-bold dynamic-btn-primary shadow-sm">
                 Oo, Ituloy
             </button>
         </div>
