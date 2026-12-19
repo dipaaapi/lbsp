@@ -25,3 +25,6 @@ Thumbs.db
 
 storybook-static
 *storybook.log
+
+# Graphify knowledge graph (local, rebuildable)
+graphify-out/
